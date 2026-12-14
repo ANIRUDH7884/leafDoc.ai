@@ -1,0 +1,56 @@
+/* Sidebar layout. Import after styles.css (App.jsx already does). */
+:root{--sw:264px;--sw-mini:76px}
+body{padding-bottom:0!important}
+.shell{display:flex;min-height:100svh}
+.main{flex:1;min-width:0}
+.hero .wrap{min-height:min(600px,100svh)}
+
+.side{position:sticky;top:0;align-self:flex-start;height:100svh;width:var(--sw);flex:none;display:flex;flex-direction:column;gap:16px;padding:18px 14px;background:var(--card);border-right:1px solid var(--line);transition:width .3s cubic-bezier(.4,0,.2,1);overflow:hidden;z-index:60}
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 8px;min-height:44px;font-family:Fraunces,serif;font-weight:800;font-size:1.3rem;color:var(--moss);white-space:nowrap}
+.collapse{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bone);color:var(--moss);display:grid;place-items:center;transition:transform .3s,background .2s}
+.collapse:hover{background:var(--line)}
+
+.side-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:0;border-radius:16px;background:var(--lime);color:var(--moss);font-weight:800;font-size:1rem;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.side-cta:hover{box-shadow:0 8px 20px rgba(120,160,30,.35)}
+.side-cta:active{transform:scale(.97)}
+
+.side-nav{display:grid;gap:4px}
+.side-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:14px;background:none;color:var(--mute);font-weight:700;white-space:nowrap;text-align:left;transition:background .2s,color .2s}
+.side-item svg{flex:none}
+.side-item:hover{background:var(--bone);color:var(--moss)}
+.side-item.on{background:var(--moss);color:var(--lime)}
+
+.side-tip{margin-top:auto;padding:14px 16px;border-radius:16px;background:var(--bone);border:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+.side-tip b{color:var(--moss);font-family:Fraunces,serif}
+.side-tip p{margin:4px 0 0;line-height:1.45}
+
+/* collapsed (desktop) */
+.mini .side{width:var(--sw-mini)}
+.mini .lbl,.mini .side-tip{display:none}
+.mini .side-top{flex-direction:column;gap:12px}
+.mini .collapse{transform:rotate(180deg)}
+.mini .side-item,.mini .side-cta{justify-content:center;padding:0}
+.mini .brand{padding:6px;font-size:1.5rem}
+
+/* mobile top bar + drawer */
+.topbar,.scrim{display:none}
+@media(max-width:900px){
+  .shell{display:block}
+  .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 8px 0;background:rgba(242,246,234,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .tb-btn{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--moss);display:grid;place-items:center}
+  .tb-btn:active{background:var(--line)}
+  .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:min(84vw,300px);padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.9,.3,1);box-shadow:none}
+  .side.open{transform:none;box-shadow:12px 0 40px rgba(10,24,16,.25)}
+  .collapse{display:none}
+  .scrim{display:block;position:fixed;inset:0;z-index:50;background:rgba(10,24,16,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  /* collapsed state never applies to the drawer */
+  .mini .side{width:min(84vw,300px)}
+  .mini .lbl,.mini .side-tip{display:revert}
+  .mini .side-top{flex-direction:row}
+  .mini .side-item,.mini .side-cta{justify-content:flex-start;padding:0 14px}
+  .mini .side-cta{justify-content:center}
+  .hero .wrap{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.side,.scrim{transition:none!important}}
