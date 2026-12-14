@@ -1,6 +1,5 @@
 fastapi
-uvicorn
 python-multipart
-tensorflow-cpu
+ai-edge-litert
 pillow
 numpy

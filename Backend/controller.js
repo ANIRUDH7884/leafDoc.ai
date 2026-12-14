@@ -58,8 +58,8 @@ export const diagnosePlant = async (req, res) => {
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
     const prompt = `A plant leaf CNN classifier detected "${disease}" with ${confidence}% confidence. 
-Provide a clear diagnosis summary, practical organic treatments, and prevention tips. 
-If the leaf is Healthy, focus on routine maintenance and nutrition.`;
+                    Provide a clear diagnosis summary, practical organic treatments, and prevention tips. 
+                    If the leaf is Healthy, focus on routine maintenance and nutrition.`;
 
     const response = await ai.models.generateContent({
       model: "gemini-3.5-flash-lite",
