@@ -3,7 +3,7 @@ import axios from 'axios';
 import HistoryCard from '../components/HistoryCard.jsx';
 import ResultModal from '../components/ResultModal.jsx';
 
-const API_BASE = 'http://localhost:5000/api/plants';
+const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000/api/plants';
 const FILTERS = ['All', 'Healthy', 'Mild', 'Critical'];
 
 export default function History({ onScan }) {
