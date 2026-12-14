@@ -66,3 +66,47 @@ body{padding-bottom:0!important}
 .notleaf b{font-family:Fraunces,serif;font-size:1.05rem;color:#7f1d1d}
 .notleaf p{margin:6px 0 8px;font-size:.95rem}
 .notleaf ul{margin:0;padding-left:20px;font-size:.9rem}
+
+/* ===== v3: landing + history polish ===== */
+.steps{counter-reset:s}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 16px 66px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--moss);color:var(--lime);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800}
+.chip em{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--bone);font-size:.78rem;color:var(--mute)}
+.chip.on em{background:rgba(200,232,107,.2);color:var(--lime)}
+.newscan span{white-space:nowrap}
+.newscan svg{flex:none}
+
+@media(max-width:900px){
+  .hero .wrap{justify-items:center;text-align:center;padding-top:28px;padding-bottom:44px;gap:18px}
+  .hero .bigleaf{order:-1;justify-self:center;margin:0 auto;display:block;width:min(52vw,210px);max-width:none;transform-origin:50% 100%}
+  .hero p{margin:16px auto 26px}
+  .hero .row{justify-content:center}
+}
+@media(max-width:640px){
+  .hero .row{flex-direction:column;width:100%;max-width:360px;margin:0 auto}
+  .hero .btn{width:100%}
+  .hero h1{font-size:clamp(2rem,9vw,2.6rem)}
+  .sec h2{max-width:none}
+
+  /* disease cards: icon left, text right */
+  .grid{gap:12px}
+  .dz{display:grid;grid-template-columns:56px 1fr;column-gap:14px;align-items:start;padding:16px}
+  .dz .ico{grid-row:1 / 4;width:56px;height:56px;margin:0;font-size:1.5rem}
+  .dz h3{font-size:1.15rem}
+  .dz p{margin:4px 0 10px;font-size:.92rem}
+  .dz .tag{justify-self:start}
+  .cta .btn{width:100%}
+
+  /* history */
+  .phead{align-items:center}
+  .phead h1{font-size:1.8rem}
+  .phead p{font-size:.92rem}
+  .newscan{width:52px;height:52px;min-height:0;padding:0;border-radius:50%;flex:none}
+  .newscan span{display:none}
+  .hcard{padding:10px 12px 10px 10px;gap:12px;border-radius:18px}
+  .hbody h3{font-size:1.05rem}
+  .hconf{align-self:center;min-width:54px;text-align:center;padding:6px 8px;border-radius:14px;background:var(--bone)}
+  .hconf b{font-size:1.1rem}
+  .hconf small{display:none}
+  .hmeta{gap:8px}
+}

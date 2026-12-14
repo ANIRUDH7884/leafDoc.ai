@@ -6,6 +6,13 @@ import ResultModal from '../components/ResultModal.jsx';
 const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000/api/plants';
 const FILTERS = ['All', 'Healthy', 'Mild', 'Critical'];
 
+const stateOf = (s) => {
+  const st = (s.advice?.status || '').toLowerCase();
+  if (st.includes('critical')) return 'Critical';
+  if (st.includes('mild')) return 'Mild';
+  return 'Healthy';
+};
+
 export default function History({ onScan }) {
   const [scans, setScans] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,12 +32,8 @@ export default function History({ onScan }) {
     })();
   }, []);
 
-  const shown = scans.filter((s) => {
-    if (filter === 'All') return true;
-    const st = (s.advice?.status || '').toLowerCase();
-    if (filter === 'Healthy') return !st.includes('mild') && !st.includes('critical');
-    return st.includes(filter.toLowerCase());
-  });
+  const count = (f) => (f === 'All' ? scans.length : scans.filter((s) => stateOf(s) === f).length);
+  const shown = scans.filter((s) => filter === 'All' || stateOf(s) === filter);
 
   return (
     <main className="page wrap">
@@ -39,12 +42,19 @@ export default function History({ onScan }) {
           <h1>Scan history</h1>
           <p style={{ color: 'var(--mute)', margin: '8px 0 0' }}>{scans.length} saved {scans.length === 1 ? 'scan' : 'scans'}. Open one to see its care plan.</p>
         </div>
-        <button className="btn" onClick={onScan}>New scan</button>
+        <button className="btn newscan" onClick={onScan} aria-label="New scan" title="New scan">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.5-4.5M11 8v6M8 11h6" />
+          </svg>
+          <span>New scan</span>
+        </button>
       </div>
 
       <div className="chips" role="tablist">
         {FILTERS.map((f) => (
-          <button key={f} className={`chip ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>{f}</button>
+          <button key={f} role="tab" aria-selected={filter === f} className={`chip ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>
+            {f}<em>{count(f)}</em>
+          </button>
         ))}
       </div>
 
