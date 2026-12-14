@@ -54,3 +54,15 @@ body{padding-bottom:0!important}
   .hero .wrap{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.side,.scrim{transition:none!important}}
+
+/* low-confidence notice (Detect page) */
+.lowconf{margin:18px auto 0;max-width:460px;text-align:left;background:#fef3c7;border:1px solid #f3d98a;color:#92400e;border-radius:18px;padding:16px 18px;animation:rise .35s both}
+.lowconf b{font-family:Fraunces,serif;font-size:1.05rem;color:#78350f}
+.lowconf p{margin:6px 0 8px;font-size:.95rem}
+.lowconf ul{margin:0;padding-left:20px;font-size:.9rem}
+
+/* not-a-leaf notice (Detect page) */
+.notleaf{margin:18px auto 0;max-width:460px;text-align:left;background:#fee2e2;border:1px solid #f5b5b5;color:#991b1b;border-radius:18px;padding:16px 18px;animation:rise .35s both}
+.notleaf b{font-family:Fraunces,serif;font-size:1.05rem;color:#7f1d1d}
+.notleaf p{margin:6px 0 8px;font-size:.95rem}
+.notleaf ul{margin:0;padding-left:20px;font-size:.9rem}
